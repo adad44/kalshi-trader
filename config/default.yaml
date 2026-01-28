@@ -1,0 +1,90 @@
+# Kalshi Trading Bot Configuration
+# ================================
+# DANGER: This system can lose real money. Start with paper_trading: true
+
+risk:
+  # Maximum percentage of capital per single trade
+  max_capital_per_trade: 0.10  # 10%
+  
+  # Maximum leverage allowed (Kalshi is typically 1x but futures may differ)
+  max_leverage: 3
+  
+  # Stop trading if daily loss exceeds this percentage
+  daily_loss_limit: 0.20  # 20%
+  
+  # Maximum concurrent open positions
+  max_open_positions: 3
+  
+  # Mandatory stop-loss percentage (from entry)
+  mandatory_stop_loss: 0.15  # 15%
+  
+  # Maximum single loss before forcing review
+  max_single_loss: 0.05  # 5% of capital
+
+strategy:
+  # How often to scan for new opportunities (hours)
+  scan_interval_hours: 4
+  
+  # How often to check open positions (minutes)
+  monitor_interval_minutes: 30
+  
+  # Minimum signal strength to consider trading
+  # Options: WEAK, MODERATE, STRONG
+  signal_threshold: MODERATE
+  
+  # Preferred markets (regex patterns)
+  market_filters:
+    - ".*BTC.*"
+    - ".*BITCOIN.*"
+    - ".*CRYPTO.*"
+  
+  # Position sizing method: "kelly" or "fixed"
+  position_sizing: "fixed"
+  
+  # Fixed fraction for position sizing (if method is "fixed")
+  fixed_fraction: 0.05  # 5% of capital per trade
+
+execution:
+  # CRITICAL: Start in paper trading mode
+  paper_trading: true
+  
+  # Require manual confirmation before placing trades
+  confirm_before_trade: true
+  
+  # Retry failed API calls this many times
+  max_retries: 3
+  
+  # Delay between retries (seconds)
+  retry_delay: 2
+  
+  # Order timeout (seconds)
+  order_timeout: 30
+
+alerts:
+  # Enable console alerts
+  console: true
+  
+  # Telegram bot token (optional)
+  telegram_bot_token: ""
+  
+  # Telegram chat ID (optional)
+  telegram_chat_id: ""
+
+database:
+  # SQLite database path
+  path: "data/trades/trades.db"
+  
+  # Keep this many days of detailed logs
+  log_retention_days: 90
+
+api:
+  # Kalshi API credentials (DO NOT COMMIT REAL VALUES)
+  kalshi_api_key: ""
+  kalshi_api_secret: ""
+  
+  # Perplexity API for research (optional)
+  perplexity_api_key: ""
+  
+  # Base URLs
+  kalshi_base_url: "https://trading-api.kalshi.com/trade-api/v2"
+  kalshi_demo_url: "https://demo-api.kalshi.com/trade-api/v2"
